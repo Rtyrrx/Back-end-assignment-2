@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather & Country Facts</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather & Country Facts</h1>
+            <p class="subtitle">Get real-time weather data and interesting facts about any country</p>
+        </header>
+
+        <section class="search-section">
+            <form id="search-form" class="search-form">
+                <div class="search-input-wrapper">
+                    <input type="text" id="city-input" placeholder="Enter city name (e.g., London, Tokyo, New York)"
+                        autocomplete="off" required>
+                    <button type="submit" id="search-btn">
+                        <span class="btn-text">Search</span>
+                        <span class="btn-icon">🔍</span>
+                    </button>
+                </div>
+            </form>
+            <div class="quick-cities">
+                <span>Quick search:</span>
+                <button class="quick-city-btn" data-city="Astana">Astana</button>
+                <button class="quick-city-btn" data-city="Aktobe">Aktobe</button>
+                <button class="quick-city-btn" data-city="Almaty">Almaty</button>
+                <button class="quick-city-btn" data-city="Shymkent">Shymkent</button>
+                <button class="quick-city-btn" data-city="Aktau">Aktau</button>
+            </div>
+        </section>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching data...</p>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+            <span class="error-icon">⚠️</span>
+            <p id="error-text"></p>
+        </div>
+
+        <main id="results" class="results hidden">
+            <section class="weather-card card">
+                <div class="card-header">
+                    <h2>🌡️ Weather Information</h2>
+                </div>
+                <div class="weather-content">
+                    <div class="weather-main">
+                        <div class="weather-icon-container">
+                            <img id="weather-icon" src="" alt="Weather icon">
+                        </div>
+                        <div class="temperature-display">
+                            <span id="temperature" class="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <p id="weather-description" class="weather-description">--</p>
+                    </div>
+
+                    <div class="location-info">
+                        <h3 id="city-name">--</h3>
+                        <p id="coordinates" class="coordinates">--</p>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🌡️</span> -->
+                            <span class="detail-label">Feels Like</span>
+                            <span id="feels-like" class="detail-value">--°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">💨</span> -->
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="wind-speed" class="detail-value">-- m/s</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">💧</span> -->
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🌧️</span> -->
+                            <span class="detail-label">Rain (3h)</span>
+                            <span id="rain-volume" class="detail-value">-- mm</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">👁️</span> -->
+                            <span class="detail-label">Visibility</span>
+                            <span id="visibility" class="detail-value">-- km</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">☁️</span> -->
+                            <span class="detail-label">Cloudiness</span>
+                            <span id="clouds" class="detail-value">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="country-card card">
+                <div class="card-header">
+                    <h2>🌍 Country Facts</h2>
+                </div>
+                <div class="country-content">
+                    <div class="country-header">
+                        <img id="country-flag" src="" alt="Country flag" class="country-flag">
+                        <div class="country-names">
+                            <h3 id="country-name">--</h3>
+                            <p id="country-official-name" class="official-name">--</p>
+                        </div>
+                    </div>
+
+                    <div class="country-details">
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🏛️</span> -->
+                            <span class="detail-label">Capital</span>
+                            <span id="capital" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🌐</span> -->
+                            <span class="detail-label">Region</span>
+                            <span id="region" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">👥</span> -->
+                            <span class="detail-label">Population</span>
+                            <span id="population" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">📐</span> -->
+                            <span class="detail-label">Area</span>
+                            <span id="area" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🗣️</span> -->
+                            <span class="detail-label">Languages</span>
+                            <span id="languages" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">💰</span> -->
+                            <span class="detail-label">Currency</span>
+                            <span id="currency" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">⏰</span> -->
+                            <span class="detail-label">Timezone</span>
+                            <span id="timezone" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <!-- <span class="detail-icon">🚗</span> -->
+                            <span class="detail-label">Driving Side</span>
+                            <span id="driving-side" class="detail-value">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank">OpenWeather API</a> & <a
+                    href="https://restcountries.com/" target="_blank">REST Countries API</a></p>
+            <p class="copyright">© 2025 Weather & Country Facts App</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
